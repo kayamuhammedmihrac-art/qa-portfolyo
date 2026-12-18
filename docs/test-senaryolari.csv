@@ -1,0 +1,31 @@
+TC_ID,Modul,Baslik,On Kosul,Adimlar,Beklenen Sonuc,Oncelik,Tur
+TC-01,Giriş,Geçerli standart kullanıcı ile giriş,Login sayfası açık,standard_user / secret_sauce gir; Login'e bas,/inventory.html açılır; 6 ürün listelenir,Yüksek,Fonksiyonel
+TC-02,Giriş,Kilitli kullanıcı girişi engellenir,Login sayfası açık,locked_out_user / secret_sauce gir; Login'e bas,"Hata mesajı görünür: 'Epic sadface: Sorry, this user has been locked out.'",Yüksek,Negatif
+TC-03,Giriş,Yanlış şifre reddedilir,Login sayfası açık,standard_user / yanlis_sifre gir; Login'e bas,Kullanıcı adı ve şifre eşleşmiyor hata mesajı görünür; giriş yapılmaz,Yüksek,Negatif
+TC-04,Giriş,Boş kullanıcı adı doğrulanır,Login sayfası açık,Kullanıcı adını boş bırak; secret_sauce gir; Login'e bas,'Username is required' hata mesajı görünür,Orta,Negatif
+TC-05,Giriş,Boş şifre doğrulanır,Login sayfası açık,standard_user gir; şifreyi boş bırak; Login'e bas,'Password is required' hata mesajı görünür,Orta,Negatif
+TC-06,Giriş,problem_user hesabı ile giriş,Login sayfası açık,problem_user / secret_sauce gir; Login'e bas,/inventory.html açılır ve ürün listesi görünür,Orta,Fonksiyonel
+TC-07,Ürün listesi,Varsayılan ürün sayısı,standard_user ile giriş yapılmış,Envanter sayfasındaki ürün kartlarını say,6 ürün kartı görünür,Yüksek,Fonksiyonel
+TC-08,Ürün listesi,"Ürün adı, fiyat ve açıklama görünür",standard_user ile giriş yapılmış,İlk ürün kartını incele,"Ürün adı, fiyatı ($), açıklaması ve görseli görünür",Yüksek,UI
+TC-09,Sıralama,İsim A-Z sıralama,Envanter sayfası açık,Sıralamayı 'Name (A to Z)' yap,Ürünler alfabetik A-Z sıralanır,Orta,Fonksiyonel
+TC-10,Sıralama,İsim Z-A sıralama,Envanter sayfası açık,'Name (Z to A)' seç,"İlk ürün Test.allTheThings() T-Shirt (Red), son ürün Sauce Labs Backpack olur",Orta,Fonksiyonel
+TC-11,Sıralama,Fiyat düşükten yükseğe,Envanter sayfası açık,'Price (low to high)' seç,"İlk fiyat $7.99, son fiyat $49.99 olur",Orta,Fonksiyonel
+TC-12,Sıralama,Fiyat yüksekten düşüğe,Envanter sayfası açık,'Price (high to low)' seç,"İlk fiyat $49.99, son fiyat $7.99 olur",Orta,Fonksiyonel
+TC-13,Sepet,Ürün sepete eklenir,standard_user ile giriş yapılmış,Backpack için Add to cart'a bas,Buton 'Remove' olur; sepet sayacı 1 gösterir,Yüksek,Fonksiyonel
+TC-14,Sepet,Birden fazla ürün eklenir,Envanter sayfası açık,Backpack ve Bike Light ürünlerini sepete ekle,Sepet sayacı 2 gösterir,Yüksek,Fonksiyonel
+TC-15,Sepet,Katalogdan ürün kaldırılır,Bir ürün sepette,İlgili ürünün Remove butonuna bas,Ürün sepetten kaldırılır; sayaç azalır,Orta,Fonksiyonel
+TC-16,Sepet,Sepet sayfasında ürün kaldırılır,Sepette 2 ürün var,Sepete git; bir ürünün Remove butonuna bas,Kalan ürün ve güncel toplam görünür,Orta,Fonksiyonel
+TC-17,Sepet,Sepet sayacı doğru güncellenir,Sepette ürün var,Ürün ekle ve çıkar; sayacı kontrol et,Sayaç sepet içeriğiyle her zaman tutarlıdır,Orta,Regresyon
+TC-18,Sepet,Alışverişe devam etme,Sepet sayfası açık,Continue Shopping'e bas,Envanter sayfasına dönülür; sepet korunur,Düşük,Fonksiyonel
+TC-19,Ödeme,Checkout formunda ad zorunlu,Sepette ürün var,Checkout'a bas; First Name boş bırak; Continue'a bas,'First Name is required' hata mesajı görünür,Yüksek,Negatif
+TC-20,Ödeme,Checkout formunda soyad zorunlu,Checkout formu açık,Last Name boş bırak; diğer alanları doldur; Continue'a bas,'Last Name is required' hata mesajı görünür,Yüksek,Negatif
+TC-21,Ödeme,Checkout formunda posta kodu zorunlu,Checkout formu açık,Postal Code boş bırak; diğer alanları doldur; Continue'a bas,'Postal Code is required' hata mesajı görünür,Orta,Negatif
+TC-22,Ödeme,Geçerli bilgilerle özet sayfasına geçiş,Checkout formu açık,"Ad: Test, Soyad: Kullanici, Posta Kodu: 54000 gir; Continue'a bas","Checkout overview açılır; ürün, ödeme ve toplam bilgisi görünür",Yüksek,Fonksiyonel
+TC-23,Ödeme,Sipariş toplamı doğru hesaplanır,Checkout overview açık,"Ürün fiyatı, vergi ve toplam alanlarını kontrol et",Item total + tax = Total; tutarlar birbiriyle tutarlıdır,Yüksek,Fonksiyonel
+TC-24,Ödeme,Sipariş tamamlanır,Checkout overview açık,Finish butonuna bas,'Thank you for your order!' mesajı görünür,Yüksek,Fonksiyonel
+TC-25,Ödeme,Checkout iptal edilir,Checkout formu açık,Cancel butonuna bas,Envanter sayfasına dönülür; sepet korunur,Orta,Fonksiyonel
+TC-26,Menü,Hamburger menü açılır ve kapanır,Envanter sayfası açık,Open Menu ardından Close Menu'ye bas,Menü açılır ve kapanır,Düşük,UI
+TC-27,Menü,Çıkış yapma,Menü açık,Logout'a bas,Login sayfasına yönlendirilir,Yüksek,Fonksiyonel
+TC-28,Menü,Reset App State sepeti temizler,Sepette ürün var,Menü > Reset App State,Sepet sayacı kaybolur; ürün butonları Add to cart'a döner,Orta,Fonksiyonel
+TC-29,Görsel,problem_user ürün görselleri doğru yüklenir,problem_user ile giriş yapılmış,Her ürün kartındaki görseli kontrol et,Her ürün kendi ürün görselini gösterir,Yüksek,UI
+TC-30,Sıralama,problem_user sıralama doğru çalışır,problem_user ile giriş yapılmış,'Name (Z to A)' seç; listeyi ve seçili değeri kontrol et,Seçim 'Name (Z to A)' olarak kalır; ürünler Z-A sıralanır,Yüksek,Fonksiyonel
